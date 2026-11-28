@@ -1,4 +1,14 @@
-# Choosing a local AI model
+# Model Decision Lab
+
+**Evidence-based AI model selection, evaluation and deployment on consumer hardware.**
+
+An independent research project investigating how language models perform across practical workloads, balancing capability, reliability, inference efficiency and hardware constraints.
+
+The initial study below documents how I selected a local model for my own workflows on a single 24 GB RTX 4090. A completed November follow-up covers 2,055 evaluation attempts across five deployment configurations, with versioned scoring, a second AI-assisted review of the evaluation instrument, and documented limitations. The follow-up results are being prepared for publication; the aggregate data linked on this page currently describe the earlier study.
+
+The next research phase investigates novel problem-solving, professional judgment, creative artifact generation and concurrent inference through seeded evaluation scenarios. These experiments are in progress, not published findings.
+
+## Initial study: choosing a local AI model
 
 I kept switching between local models, trying to decide which to use for a particular problem. I built llm-eval to make that choice repeatable, using repository edits, information retrieval, operational diagnosis, reviews, and unfinished work from my own projects.
 
@@ -10,7 +20,7 @@ Qwen3.8-27B is now my daily driver. Qwen3.8-Flash-Next-GSQ-RCO remains a candida
 
 ## My role
 
-AI agents wrote almost all the code. I set the goals, operating constraints, acceptance checks, and stop conditions; requested investigations; challenged proposed approaches; and made the final calls. Agents implemented the harness and performed detailed diagnoses. I commissioned reviews using other models and requested runtime estimates before committing to longer runs.
+I lead the research direction, experimental design, acceptance criteria and deployment decisions. I use AI-assisted development to implement evaluation infrastructure, investigate results, challenge assumptions and validate findings. AI agents produced most of the implementation code; I defined the operating constraints, reviewed the evidence, commissioned separate critiques and made the final decisions.
 
 The development record shows how that worked: questioning inconsistent model settings, asking whether failures belonged to the model or the test, and challenging memory trade-offs before approving configuration changes.
 
