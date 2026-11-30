@@ -1,0 +1,396 @@
+{
+  "date": "2026-11-28",
+  "experiment": "Model Decision Lab v0.2 objective evaluation",
+  "scope": "First-pass outputs on four problem instances per family across three phases",
+  "stages": {
+    "medium_screen": {
+      "assigned": 99,
+      "semantic": 75,
+      "strict": 64,
+      "incomplete": 3
+    },
+    "medium_confirmation": {
+      "assigned": 198,
+      "semantic": 158,
+      "strict": 134,
+      "incomplete": 7
+    },
+    "hard_screen": {
+      "assigned": 99,
+      "semantic": 53,
+      "strict": 43,
+      "incomplete": 12
+    }
+  },
+  "profiles": {
+    "Qwen3.8 27B": {
+      "medium_screen": {
+        "strict": 7,
+        "semantic": 7,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 16,
+        "semantic": 16,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 7,
+        "semantic": 7,
+        "assigned": 9
+      }
+    },
+    "Inkling 2 Mini": {
+      "medium_screen": {
+        "strict": 8,
+        "semantic": 8,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 17,
+        "semantic": 17,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 5,
+        "semantic": 5,
+        "assigned": 9
+      }
+    },
+    "Qwen3.8 Flash Next": {
+      "medium_screen": {
+        "strict": 9,
+        "semantic": 9,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 18,
+        "semantic": 18,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 5,
+        "semantic": 6,
+        "assigned": 9
+      }
+    },
+    "Ternary Bonsai 2.5": {
+      "medium_screen": {
+        "strict": 7,
+        "semantic": 7,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 15,
+        "semantic": 15,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 7,
+        "semantic": 7,
+        "assigned": 9
+      }
+    },
+    "LFM2.5 24B-A2B": {
+      "medium_screen": {
+        "strict": 2,
+        "semantic": 3,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 7,
+        "semantic": 9,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 1,
+        "semantic": 1,
+        "assigned": 9
+      }
+    },
+    "Gemma 4 26B-A4B QAT": {
+      "medium_screen": {
+        "strict": 0,
+        "semantic": 6,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 0,
+        "semantic": 12,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 0,
+        "semantic": 5,
+        "assigned": 9
+      }
+    },
+    "North Mini Code 1.0": {
+      "medium_screen": {
+        "strict": 5,
+        "semantic": 5,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 13,
+        "semantic": 13,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 3,
+        "semantic": 3,
+        "assigned": 9
+      }
+    },
+    "Occamy 1.0 MTP": {
+      "medium_screen": {
+        "strict": 4,
+        "semantic": 6,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 7,
+        "semantic": 12,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 1,
+        "semantic": 4,
+        "assigned": 9
+      }
+    },
+    "DaisyRose 27B": {
+      "medium_screen": {
+        "strict": 9,
+        "semantic": 9,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 17,
+        "semantic": 17,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 6,
+        "semantic": 6,
+        "assigned": 9
+      }
+    },
+    "Ornith 1.5 35B": {
+      "medium_screen": {
+        "strict": 5,
+        "semantic": 7,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 9,
+        "semantic": 14,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 3,
+        "semantic": 4,
+        "assigned": 9
+      }
+    },
+    "Muse Glimmer 30B DFlash": {
+      "medium_screen": {
+        "strict": 8,
+        "semantic": 8,
+        "assigned": 9
+      },
+      "medium_confirmation": {
+        "strict": 15,
+        "semantic": 15,
+        "assigned": 18
+      },
+      "hard_screen": {
+        "strict": 5,
+        "semantic": 5,
+        "assigned": 9
+      }
+    }
+  },
+  "families": {
+    "schedule": {
+      "medium_screen": {
+        "assigned": 11,
+        "semantic": 7,
+        "strict": 6,
+        "incomplete": 0
+      },
+      "medium_confirmation": {
+        "assigned": 22,
+        "semantic": 18,
+        "strict": 13,
+        "incomplete": 1
+      },
+      "hard_screen": {
+        "assigned": 11,
+        "semantic": 4,
+        "strict": 3,
+        "incomplete": 3
+      }
+    },
+    "reconcile": {
+      "medium_screen": {
+        "assigned": 11,
+        "semantic": 4,
+        "strict": 4,
+        "incomplete": 0
+      },
+      "medium_confirmation": {
+        "assigned": 22,
+        "semantic": 12,
+        "strict": 12,
+        "incomplete": 1
+      },
+      "hard_screen": {
+        "assigned": 11,
+        "semantic": 0,
+        "strict": 0,
+        "incomplete": 4
+      }
+    },
+    "allocation": {
+      "medium_screen": {
+        "assigned": 11,
+        "semantic": 7,
+        "strict": 5,
+        "incomplete": 2
+      },
+      "medium_confirmation": {
+        "assigned": 22,
+        "semantic": 10,
+        "strict": 6,
+        "incomplete": 4
+      },
+      "hard_screen": {
+        "assigned": 11,
+        "semantic": 7,
+        "strict": 4,
+        "incomplete": 3
+      }
+    },
+    "long_context": {
+      "medium_screen": {
+        "assigned": 11,
+        "semantic": 9,
+        "strict": 8,
+        "incomplete": 1
+      },
+      "medium_confirmation": {
+        "assigned": 22,
+        "semantic": 18,
+        "strict": 17,
+        "incomplete": 1
+      },
+      "hard_screen": {
+        "assigned": 11,
+        "semantic": 0,
+        "strict": 0,
+        "incomplete": 2
+      }
+    },
+    "document_synthesis": {
+      "medium_screen": {
+        "assigned": 11,
+        "semantic": 7,
+        "strict": 7,
+        "incomplete": 0
+      },
+      "medium_confirmation": {
+        "assigned": 22,
+        "semantic": 15,
+        "strict": 15,
+        "incomplete": 0
+      },
+      "hard_screen": {
+        "assigned": 11,
+        "semantic": 7,
+        "strict": 6,
+        "incomplete": 0
+      }
+    },
+    "inventory": {
+      "medium_screen": {
+        "assigned": 11,
+        "semantic": 11,
+        "strict": 10,
+        "incomplete": 0
+      },
+      "medium_confirmation": {
+        "assigned": 22,
+        "semantic": 22,
+        "strict": 20,
+        "incomplete": 0
+      },
+      "hard_screen": {
+        "assigned": 11,
+        "semantic": 10,
+        "strict": 8,
+        "incomplete": 0
+      }
+    },
+    "data_quality": {
+      "medium_screen": {
+        "assigned": 11,
+        "semantic": 8,
+        "strict": 7,
+        "incomplete": 0
+      },
+      "medium_confirmation": {
+        "assigned": 22,
+        "semantic": 19,
+        "strict": 16,
+        "incomplete": 0
+      },
+      "hard_screen": {
+        "assigned": 11,
+        "semantic": 5,
+        "strict": 5,
+        "incomplete": 0
+      }
+    },
+    "state_simulation": {
+      "medium_screen": {
+        "assigned": 11,
+        "semantic": 11,
+        "strict": 8,
+        "incomplete": 0
+      },
+      "medium_confirmation": {
+        "assigned": 22,
+        "semantic": 22,
+        "strict": 17,
+        "incomplete": 0
+      },
+      "hard_screen": {
+        "assigned": 11,
+        "semantic": 9,
+        "strict": 8,
+        "incomplete": 0
+      }
+    },
+    "cost_model": {
+      "medium_screen": {
+        "assigned": 11,
+        "semantic": 11,
+        "strict": 9,
+        "incomplete": 0
+      },
+      "medium_confirmation": {
+        "assigned": 22,
+        "semantic": 22,
+        "strict": 18,
+        "incomplete": 0
+      },
+      "hard_screen": {
+        "assigned": 11,
+        "semantic": 11,
+        "strict": 9,
+        "incomplete": 0
+      }
+    }
+  }
+}

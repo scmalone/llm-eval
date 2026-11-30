@@ -1,0 +1,581 @@
+{
+  "benchmarks": {
+    "bonsai": {
+      "bfcl": {
+        "passed": 185,
+        "total": 200
+      },
+      "ifbench": {
+        "passed": 244,
+        "total": 300
+      },
+      "ifeval": {
+        "passed": 229,
+        "total": 250
+      },
+      "items": 750,
+      "output_limit_hits": 20
+    },
+    "bonsai_capped_original": {
+      "ifbench": {
+        "passed": 0,
+        "total": 17
+      },
+      "ifeval": {
+        "passed": 0,
+        "total": 3
+      },
+      "items": 20,
+      "output_limit_hits": 20
+    },
+    "bonsai_medium": {
+      "ifbench": {
+        "passed": 4,
+        "total": 17
+      },
+      "ifeval": {
+        "passed": 3,
+        "total": 3
+      },
+      "items": 20,
+      "output_limit_hits": 3
+    },
+    "bonsai_medium_minp": {
+      "ifbench": {
+        "passed": 3,
+        "total": 17
+      },
+      "ifeval": {
+        "passed": 3,
+        "total": 3
+      },
+      "items": 20,
+      "output_limit_hits": 1
+    },
+    "bonsai_xhigh_minp": {
+      "ifbench": {
+        "passed": 5,
+        "total": 17
+      },
+      "ifeval": {
+        "passed": 2,
+        "total": 3
+      },
+      "items": 20,
+      "output_limit_hits": 12
+    },
+    "daisyrose": {
+      "bfcl": {
+        "passed": 185,
+        "total": 200
+      },
+      "ifbench": {
+        "passed": 243,
+        "total": 300
+      },
+      "ifeval": {
+        "passed": 232,
+        "total": 250
+      },
+      "items": 750,
+      "output_limit_hits": 16
+    },
+    "lfm": {
+      "bfcl": {
+        "passed": 165,
+        "total": 200
+      },
+      "ifbench": {
+        "passed": 225,
+        "total": 300
+      },
+      "ifeval": {
+        "passed": 241,
+        "total": 250
+      },
+      "items": 750,
+      "output_limit_hits": 1
+    },
+    "north": {
+      "bfcl": {
+        "passed": 177,
+        "total": 200
+      },
+      "ifeval": {
+        "passed": 216,
+        "total": 250
+      },
+      "items": 450,
+      "output_limit_hits": 2
+    },
+    "qwen_xhigh": {
+      "bfcl": {
+        "passed": 184,
+        "total": 200
+      },
+      "ifbench": {
+        "passed": 244,
+        "total": 300
+      },
+      "ifeval": {
+        "passed": 234,
+        "total": 250
+      },
+      "items": 750,
+      "output_limit_hits": 11
+    }
+  },
+  "schema_version": 1,
+  "slim_comparisons": [
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 67,
+        "total": 101
+      },
+      "basis": "revised",
+      "candidate": "daisyrose",
+      "candidate_scored": {
+        "passed": 74,
+        "total": 101
+      },
+      "interval_95": [
+        -7.7295,
+        19.5652
+      ],
+      "points": 6.0386,
+      "scenarios": 23
+    },
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 67,
+        "total": 101
+      },
+      "basis": "revised",
+      "candidate": "bonsai",
+      "candidate_scored": {
+        "passed": 62,
+        "total": 101
+      },
+      "interval_95": [
+        -18.3575,
+        12.0773
+      ],
+      "points": -3.6232,
+      "scenarios": 23
+    },
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 67,
+        "total": 101
+      },
+      "basis": "revised",
+      "candidate": "lfm",
+      "candidate_scored": {
+        "passed": 8,
+        "total": 101
+      },
+      "interval_95": [
+        -68.1159,
+        -43.4783
+      ],
+      "points": -56.2802,
+      "scenarios": 23
+    },
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 55,
+        "total": 84
+      },
+      "basis": "shared",
+      "candidate": "inkling",
+      "candidate_scored": {
+        "passed": 71,
+        "total": 84
+      },
+      "interval_95": [
+        0.0,
+        34.5029
+      ],
+      "points": 17.5439,
+      "scenarios": 19
+    },
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 55,
+        "total": 84
+      },
+      "basis": "shared",
+      "candidate": "strata",
+      "candidate_scored": {
+        "passed": 62,
+        "total": 84
+      },
+      "interval_95": [
+        -7.3099,
+        28.655
+      ],
+      "points": 11.1111,
+      "scenarios": 19
+    },
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 55,
+        "total": 84
+      },
+      "basis": "shared",
+      "candidate": "muse",
+      "candidate_scored": {
+        "passed": 33,
+        "total": 84
+      },
+      "interval_95": [
+        -41.2281,
+        -13.4503
+      ],
+      "points": -27.4854,
+      "scenarios": 19
+    },
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 55,
+        "total": 84
+      },
+      "basis": "shared",
+      "candidate": "qwen_16k",
+      "candidate_scored": {
+        "passed": 57,
+        "total": 84
+      },
+      "interval_95": [
+        -13.7427,
+        15.2047
+      ],
+      "points": 1.1696,
+      "scenarios": 19
+    },
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 55,
+        "total": 84
+      },
+      "basis": "shared",
+      "candidate": "daisyrose",
+      "candidate_scored": {
+        "passed": 62,
+        "total": 84
+      },
+      "interval_95": [
+        -9.6491,
+        21.0526
+      ],
+      "points": 6.4327,
+      "scenarios": 19
+    },
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 55,
+        "total": 84
+      },
+      "basis": "shared",
+      "candidate": "bonsai",
+      "candidate_scored": {
+        "passed": 52,
+        "total": 84
+      },
+      "interval_95": [
+        -19.883,
+        13.1579
+      ],
+      "points": -3.5088,
+      "scenarios": 19
+    },
+    {
+      "anchor": "qwen_xhigh",
+      "anchor_scored": {
+        "passed": 55,
+        "total": 84
+      },
+      "basis": "shared",
+      "candidate": "lfm",
+      "candidate_scored": {
+        "passed": 7,
+        "total": 84
+      },
+      "interval_95": [
+        -68.1287,
+        -42.9825
+      ],
+      "points": -55.848,
+      "scenarios": 19
+    },
+    {
+      "anchor": "qwen_16k",
+      "anchor_scored": {
+        "passed": 57,
+        "total": 84
+      },
+      "basis": "shared",
+      "candidate": "inkling",
+      "candidate_scored": {
+        "passed": 71,
+        "total": 84
+      },
+      "interval_95": [
+        7.6023,
+        25.731
+      ],
+      "points": 16.3743,
+      "scenarios": 19
+    }
+  ],
+  "workload": {
+    "coding_pilot": {
+      "inkling": {
+        "automated_passes": 2,
+        "model_seconds": 5820.1,
+        "model_time_coverage": 6,
+        "passed": 2,
+        "recorded_check_passes": 2,
+        "recorded_output_limit_hits": 0,
+        "total": 6,
+        "trials_with_fixture_fault": 1
+      },
+      "qwen_xhigh": {
+        "automated_passes": 3,
+        "model_seconds": 4735.5,
+        "model_time_coverage": 6,
+        "passed": 2,
+        "recorded_check_passes": 3,
+        "recorded_output_limit_hits": 1,
+        "total": 6,
+        "trials_with_fixture_fault": 1
+      }
+    },
+    "full_v37": {
+      "inkling": {
+        "automated_passes": 366,
+        "model_seconds": 40093.5,
+        "model_time_coverage": 411,
+        "passed": 374,
+        "recorded_check_passes": 357,
+        "recorded_output_limit_hits": 3,
+        "total": 411
+      },
+      "muse": {
+        "automated_passes": 311,
+        "model_seconds": 21690.2,
+        "model_time_coverage": 411,
+        "passed": 319,
+        "recorded_check_passes": 305,
+        "recorded_output_limit_hits": 0,
+        "total": 411
+      },
+      "qwen_iq4xs": {
+        "automated_passes": 351,
+        "model_seconds": 21220.3,
+        "model_time_coverage": 411,
+        "passed": 357,
+        "recorded_check_passes": 347,
+        "recorded_output_limit_hits": 0,
+        "total": 411
+      },
+      "qwen_q4": {
+        "automated_passes": 339,
+        "model_seconds": 47933.4,
+        "model_time_coverage": 411,
+        "passed": 348,
+        "recorded_check_passes": 327,
+        "recorded_output_limit_hits": 0,
+        "total": 411
+      },
+      "strata": {
+        "automated_passes": 349,
+        "model_seconds": 20940.9,
+        "model_time_coverage": 411,
+        "passed": 354,
+        "recorded_check_passes": 325,
+        "recorded_output_limit_hits": 0,
+        "total": 411
+      }
+    },
+    "slim_v39": {
+      "bonsai": {
+        "automated_passes": 127,
+        "canary": {
+          "passed": 65,
+          "total": 72
+        },
+        "model_seconds": 14401.6,
+        "model_time_coverage": 173,
+        "pass_all_three": {
+          "passed": 9,
+          "total": 27
+        },
+        "passed": 127,
+        "recorded_check_passes": 127,
+        "recorded_output_limit_hits": 1,
+        "scored": {
+          "passed": 62,
+          "total": 101
+        },
+        "total": 173
+      },
+      "daisyrose": {
+        "automated_passes": 141,
+        "canary": {
+          "passed": 67,
+          "total": 72
+        },
+        "model_seconds": 14651.8,
+        "model_time_coverage": 173,
+        "pass_all_three": {
+          "passed": 13,
+          "total": 27
+        },
+        "passed": 141,
+        "recorded_check_passes": 141,
+        "recorded_output_limit_hits": 1,
+        "scored": {
+          "passed": 74,
+          "total": 101
+        },
+        "total": 173
+      },
+      "inkling": {
+        "automated_passes": 150,
+        "canary": {
+          "passed": 69,
+          "total": 72
+        },
+        "model_seconds": 23430.1,
+        "model_time_coverage": 173,
+        "pass_all_three": {
+          "passed": 18,
+          "total": 27
+        },
+        "passed": 150,
+        "recorded_check_passes": 158,
+        "recorded_output_limit_hits": 2,
+        "scored": {
+          "passed": 81,
+          "total": 101
+        },
+        "total": 173
+      },
+      "lfm": {
+        "automated_passes": 52,
+        "canary": {
+          "passed": 44,
+          "total": 72
+        },
+        "model_seconds": 19035.7,
+        "model_time_coverage": 173,
+        "pass_all_three": {
+          "passed": 1,
+          "total": 27
+        },
+        "passed": 52,
+        "recorded_check_passes": 52,
+        "recorded_output_limit_hits": 3,
+        "scored": {
+          "passed": 8,
+          "total": 101
+        },
+        "total": 173
+      },
+      "muse": {
+        "automated_passes": 109,
+        "canary": {
+          "passed": 67,
+          "total": 72
+        },
+        "model_seconds": 13193.8,
+        "model_time_coverage": 173,
+        "pass_all_three": {
+          "passed": 5,
+          "total": 27
+        },
+        "passed": 109,
+        "recorded_check_passes": 112,
+        "recorded_output_limit_hits": 0,
+        "scored": {
+          "passed": 42,
+          "total": 101
+        },
+        "total": 173
+      },
+      "qwen_16k": {
+        "automated_passes": 134,
+        "canary": {
+          "passed": 67,
+          "total": 72
+        },
+        "model_seconds": 13322.0,
+        "model_time_coverage": 173,
+        "pass_all_three": {
+          "passed": 11,
+          "total": 27
+        },
+        "passed": 134,
+        "recorded_check_passes": 141,
+        "recorded_output_limit_hits": 0,
+        "scored": {
+          "passed": 67,
+          "total": 101
+        },
+        "total": 173
+      },
+      "qwen_xhigh": {
+        "automated_passes": 135,
+        "canary": {
+          "passed": 68,
+          "total": 72
+        },
+        "model_seconds": 12636.9,
+        "model_time_coverage": 173,
+        "pass_all_three": {
+          "passed": 10,
+          "total": 27
+        },
+        "passed": 135,
+        "recorded_check_passes": 135,
+        "recorded_output_limit_hits": 1,
+        "scored": {
+          "passed": 67,
+          "total": 101
+        },
+        "total": 173
+      },
+      "strata": {
+        "automated_passes": 140,
+        "canary": {
+          "passed": 68,
+          "total": 72
+        },
+        "model_seconds": 11640.4,
+        "model_time_coverage": 173,
+        "pass_all_three": {
+          "passed": 13,
+          "total": 27
+        },
+        "passed": 140,
+        "recorded_check_passes": 144,
+        "recorded_output_limit_hits": 0,
+        "scored": {
+          "passed": 72,
+          "total": 101
+        },
+        "total": 173
+      }
+    }
+  }
+}

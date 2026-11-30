@@ -1,12 +1,14 @@
 # Benchmark reference
 
-[Read the case study](../README.md). These are the detailed benchmark records and methodology.
+This page records the benchmark results and how I measured them. [Read the case study](../README.md) · [How the evaluation developed](evaluation-history.md)
 
 ## Detailed results
 
 [Download the aggregate results](../results/bench-v2.json), including campaign dates, category counts, adjustment rules and measurement limitations. Raw trial records remain private.
 
 The core comparison uses 35 tasks drawn from real agent work, five in each of seven categories, run three times each. Every core row below uses the same frozen task set and grader (`bench-v2`, grader `04468edc`).
+
+![Four bench-v2 configurations passed 91, 91, 84, and 81 of 105 attempts, with different context and runtime settings.](charts/core-results.png)
 
 | Model and profile | Engine, context | Core raw | Core adjusted | Wall time |
 |---|---|---:|---:|---:|
@@ -15,11 +17,11 @@ The core comparison uses 35 tasks drawn from real agent work, five in each of se
 | Swift-1.5-Qwen3.8-27B, Qwen3.8-27B fine-tune (`swift-qwen3.8-27b-vision`) | llama.cpp, 131,072 | 84/105 | n/a | 7.1 h |
 | Muse-Glimmer-30B (`muse-glimmer-30b`) | llama.cpp, 131,072 | 81/105 | n/a | 3.3 h |
 
-The contexts differ, so these totals are not a head-to-head ranking. Adjusted scores count confirmed style or grader faults as passes, preserving the 105-trial denominator; only Qwen3.8-27B has a reviewed adjusted score so far. Its 101 upper bound also counts three disputed haystack trials as passes, one of which contains a possible model error, so 98 is the reported adjusted result.
+The profiles ran at different context lengths. Only Qwen3.8-27B has a reviewed adjusted score. Counting confirmed style or grader faults as passes gives 98 out of the same 105 trials. An upper bound of 101 would count three disputed haystack trials, including one with a possible model error.
 
 ### Core score by category
 
-Each cell is passed trials out of 15. Raw counts include style and task/grader issues. The haystack task and one inverted matcher need follow-up, so read the totals with the caveats above.
+Each cell is passed trials out of 15. Raw counts include style and task/grader issues. The haystack task and one lexical verdict matcher (dropped as a grader fault on 2026-11-15; audit in `docs/reviews/2026-11-15-core-suite-audit.md`) need follow-up, so read the totals with the caveats above.
 
 | Category | Qwen3.8-27B 163K | Qwen3.8-Flash-Next-GSQ-RCO 262K | Swift-1.5-Qwen3.8-27B 131K | Muse-Glimmer-30B 131K |
 |---|---:|---:|---:|---:|
@@ -33,7 +35,7 @@ Each cell is passed trials out of 15. Raw counts include style and task/grader i
 
 ### Diagnostics
 
-Three repeated recall prompts probe long-context retrieval; ten tool calls check basic tool-loop reliability; five chat tasks are repeated three times.
+Three repeated recall prompts test long-context retrieval. Ten tool calls check basic tool-loop reliability. Each of the five chat tasks runs three times.
 
 | Model and context | Recall | Tool calls | Chat sweep |
 |---|---:|---:|---:|
@@ -46,7 +48,7 @@ Muse-Glimmer-30B's recall miss near 112K tokens repeats earlier diagnostics. Qwe
 
 ### Additional accuracy suites
 
-These are broader task suites, reported as passed/total. They were run in separate campaigns, not as part of the three-run core comparison. A dash means the suite was not run for that profile. Depth and documents below use the post-fix rescoring reported in the private chain report (2026-11-07, section 7).
+These broader suites ran in separate campaigns. Each cell shows passes out of trials. A dash marks a suite that the profile skipped. Depth and documents below use the post-fix rescoring reported in the private chain report (2026-11-07, section 7).
 
 | Model | Depth | Documents | Mined fixes | Game tasks | Vision |
 |---|---:|---:|---:|---:|---:|
@@ -61,7 +63,7 @@ At the common 131,072 context, separate 2026-11-07 diagnostics recorded Qwen3.8-
 
 ## Development and evaluation method
 
-The harness was built with Claude, Codex and DeepSeek. pi is the agent framework under test. Plans define scope, acceptance checks and stop conditions; code changes are reviewed before runs, and final acceptance remains human-reviewed. [DECISIONS.md](../DECISIONS.md) records the rules and their rationale. The [development log](../docs/devlog/) tracks the milestones and resulting changes.
+The harness was built with Claude, Codex and DeepSeek. pi is the agent framework under test. The plans set the scope, acceptance checks, and stop conditions. Code changes go through review before runs, and a person makes the final acceptance decision. [DECISIONS.md](../DECISIONS.md) records the rules and their rationale. The [development log](../docs/devlog/) tracks the milestones and resulting changes.
 
 | Area | Method |
 |---|---|
@@ -86,7 +88,7 @@ The memory-fit threshold is 1,024 MiB of free GPU memory beside a working deskto
 
 ## Status and limits
 
-- Four profiles have completed the core comparison. The suite audit is next; the haystack task contradicts its own packet, and one matcher is inverted.
+- Four profiles have completed the core comparison. The suite audit is next; the haystack task contradicts its own packet, and one verdict matcher was a grader fault (not inverted, a lexical proxy) and has been dropped.
 - The core suite is small. Three repeats help reveal variability, but 35 tasks cannot represent every kind of agent work.
 - This repo is for reading. Running it requires the original machine's model server, presets and run data, which are not included. Mined and game tasks also depend on source repos that are not included.
 - The public repo excludes the private development history. Commit IDs in the documents refer to the private development repo. Run folders, transcripts and operator logs stay private.

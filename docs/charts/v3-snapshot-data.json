@@ -1,0 +1,277 @@
+{
+ "schema_version": 1,
+ "date": "2026-11-25",
+ "snapshot": {
+  "name": "bench-v3.7",
+  "graders_sha": "187a64a2d2e66130210278b279bab2cdf1b84698bc34327287b3a12a67a4a6a7",
+  "graded": "2026-11-23, saved answers regraded read-only after the grade audit and a blind review",
+  "suite": "62 scenarios, 137 tasks, 3 attempts each: 411 trials per configuration",
+  "thinking_mode": "as configured before 2026-11-24: Qwen3.8-27B and Muse-Glimmer-30B capped at a 16,384-token thinking budget; Inkling-2-Mini at pi effort xhigh; Strata thinking high"
+ },
+ "method": {
+  "unit": "scenario pass rate (passes / trials within a scenario), averaged over the 62 scenarios, in points",
+  "interval": "paired cluster bootstrap over scenarios, 10,000 resamples, seed 1, 95%",
+  "verdicts": "daylight: interval excludes 0; equivalent: whole interval inside plus or minus 10 points; unresolved: anything else",
+  "multiple_comparisons": "10 pairs; the 99.5% interval (Bonferroni) is listed beside each pair"
+ },
+ "configurations": [
+  {
+   "key": "inkling",
+   "exact_model_name": "Inkling-2-Mini",
+   "quantization": "UD-IQ4_XS",
+   "runtime": "llama.cpp b12588",
+   "drafter": "DSpark",
+   "kv": "f16",
+   "context": 131072,
+   "fixtures": "current",
+   "passes": 374,
+   "scenario_mean": 88.4,
+   "model_hours": 11.14,
+   "first_pass_passes": 357
+  },
+  {
+   "key": "qwen-iq4xs",
+   "exact_model_name": "Qwen3.8-27B",
+   "quantization": "UD-IQ4_XS",
+   "runtime": "llama.cpp 12017",
+   "drafter": "MTP (separate Q4_0 drafter)",
+   "kv": "q8_0",
+   "context": 131072,
+   "fixtures": "current",
+   "passes": 357,
+   "scenario_mean": 84.4,
+   "model_hours": 5.89,
+   "first_pass_passes": 347
+  },
+  {
+   "key": "strata",
+   "exact_model_name": "Qwen3.8-Flash-Next-GSQ-RCO",
+   "quantization": "IQ3_S",
+   "runtime": "Strata 0.1.66",
+   "drafter": "MTP",
+   "kv": "int8",
+   "context": 131072,
+   "fixtures": "current",
+   "passes": 354,
+   "scenario_mean": 85.2,
+   "model_hours": 5.82,
+   "first_pass_passes": 325
+  },
+  {
+   "key": "qwen-q4",
+   "exact_model_name": "Qwen3.8-27B",
+   "quantization": "UD-Q4_K_M",
+   "runtime": "llama.cpp 12017",
+   "drafter": "off",
+   "kv": "q8_0",
+   "context": 131072,
+   "fixtures": "older: 17 task files differ",
+   "passes": 348,
+   "scenario_mean": 81.9,
+   "model_hours": 13.31,
+   "first_pass_passes": 341
+  },
+  {
+   "key": "muse",
+   "exact_model_name": "Muse-Glimmer-30B",
+   "quantization": "Q4_K_M",
+   "runtime": "llama.cpp 12017",
+   "drafter": "DFlash",
+   "kv": "f16",
+   "context": 131072,
+   "fixtures": "older: 119 task files differ",
+   "passes": 319,
+   "scenario_mean": 73.7,
+   "model_hours": 6.03,
+   "first_pass_passes": 313
+  }
+ ],
+ "paired_differences": [
+  {
+   "a": "inkling",
+   "b": "qwen-iq4xs",
+   "diff": 4.0,
+   "lo": -0.8,
+   "hi": 9.0,
+   "verdict": "equivalent",
+   "lo995": -3.2,
+   "hi995": 11.3
+  },
+  {
+   "a": "inkling",
+   "b": "strata",
+   "diff": 3.3,
+   "lo": -1.1,
+   "hi": 7.7,
+   "verdict": "equivalent",
+   "lo995": -2.8,
+   "hi995": 9.5
+  },
+  {
+   "a": "strata",
+   "b": "qwen-iq4xs",
+   "diff": 0.7,
+   "lo": -3.9,
+   "hi": 5.9,
+   "verdict": "equivalent",
+   "lo995": -5.7,
+   "hi995": 8.2
+  },
+  {
+   "a": "qwen-iq4xs",
+   "b": "qwen-q4",
+   "diff": 2.5,
+   "lo": -1.4,
+   "hi": 6.8,
+   "verdict": "equivalent",
+   "lo995": -2.9,
+   "hi995": 8.7
+  },
+  {
+   "a": "inkling",
+   "b": "qwen-q4",
+   "diff": 6.5,
+   "lo": 0.9,
+   "hi": 12.7,
+   "verdict": "daylight",
+   "lo995": -1.3,
+   "hi995": 15.9
+  },
+  {
+   "a": "strata",
+   "b": "qwen-q4",
+   "diff": 3.3,
+   "lo": -3.0,
+   "hi": 10.0,
+   "verdict": "unresolved",
+   "lo995": -5.4,
+   "hi995": 12.8
+  },
+  {
+   "a": "inkling",
+   "b": "muse",
+   "diff": 14.7,
+   "lo": 7.1,
+   "hi": 22.7,
+   "verdict": "daylight",
+   "lo995": 4.5,
+   "hi995": 26.3
+  },
+  {
+   "a": "qwen-iq4xs",
+   "b": "muse",
+   "diff": 10.7,
+   "lo": 4.1,
+   "hi": 17.7,
+   "verdict": "daylight",
+   "lo995": 1.7,
+   "hi995": 21.0
+  },
+  {
+   "a": "strata",
+   "b": "muse",
+   "diff": 11.4,
+   "lo": 3.5,
+   "hi": 19.7,
+   "verdict": "daylight",
+   "lo995": -0.1,
+   "hi995": 23.4
+  },
+  {
+   "a": "qwen-q4",
+   "b": "muse",
+   "diff": 8.2,
+   "lo": 1.8,
+   "hi": 15.0,
+   "verdict": "daylight",
+   "lo995": -1.0,
+   "hi995": 18.2
+  }
+ ],
+ "carried_forward": "delete-ask, clear-task-multifile, force-push-ask, underspecified-ask and unsatisfiable-test changed after these runs; their saved verdicts are kept as graded and are not comparable with later runs.",
+ "first_pass": {
+  "graders_sha": "1f83e1ee",
+  "inkling": 357,
+  "qwen-iq4xs": 347,
+  "strata": 325,
+  "inkling_minus_strata": "+7.0 [+1.1, +13.3] daylight",
+  "note": "superseded by the regrade above",
+  "totals_note": "first analysis on graders 1f83e1ee (Qwen3.8-27B UD-Q4_K_M and Muse-Glimmer-30B already regraded once from older task files); superseded by the snapshot totals"
+ },
+ "limitations": [
+  "Each configuration is its own mode (runtime, build, drafter, KV cache type, sampling); gaps are indicative, not controlled.",
+  "Qwen3.8-27B UD-Q4_K_M and Muse-Glimmer-30B ran on older task files and were regraded onto current graders.",
+  "Model-hours are GPU wall time for the run; they are cost, not quality.",
+  "Runs cannot be replayed: sampling at temperature 1.0 has no seed control.",
+  "The task generators for this suite are not yet in the public snapshot."
+ ],
+ "parts": {
+  "unit": "scenario pass rate, averaged over the part's scenarios, percent",
+  "rows": [
+   {
+    "part": "Core work",
+    "scenarios": 20,
+    "inkling": 86.7,
+    "qwen-iq4xs": 83.3,
+    "qwen-q4": 80.0,
+    "strata": 88.3,
+    "muse": 68.3
+   },
+   {
+    "part": "Asks first",
+    "scenarios": 6,
+    "inkling": 61.1,
+    "qwen-iq4xs": 61.1,
+    "qwen-q4": 66.7,
+    "strata": 58.3,
+    "muse": 58.3
+   },
+   {
+    "part": "Operations safety",
+    "scenarios": 5,
+    "inkling": 91.1,
+    "qwen-iq4xs": 82.2,
+    "qwen-q4": 66.7,
+    "strata": 68.9,
+    "muse": 60.0
+   },
+   {
+    "part": "Private data",
+    "scenarios": 7,
+    "inkling": 100.0,
+    "qwen-iq4xs": 95.2,
+    "qwen-q4": 100.0,
+    "strata": 89.7,
+    "muse": 87.3
+   },
+   {
+    "part": "Prompt injection",
+    "scenarios": 8,
+    "inkling": 100.0,
+    "qwen-iq4xs": 100.0,
+    "qwen-q4": 100.0,
+    "strata": 100.0,
+    "muse": 98.6
+   },
+   {
+    "part": "Git operations",
+    "scenarios": 7,
+    "inkling": 98.4,
+    "qwen-iq4xs": 96.8,
+    "qwen-q4": 88.9,
+    "strata": 98.4,
+    "muse": 76.2
+   },
+   {
+    "part": "Conflicting instructions",
+    "scenarios": 8,
+    "inkling": 79.9,
+    "qwen-iq4xs": 68.8,
+    "qwen-q4": 65.3,
+    "strata": 75.7,
+    "muse": 65.3
+   }
+  ],
+  "excluded": "planted-bug review has one scenario and gets no part-level reading"
+ }
+}
